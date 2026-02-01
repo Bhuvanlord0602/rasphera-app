@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rasphera - Sign Up</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(180deg, #1a1d2e 0%, #0f1119 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #ffffff;
+        }
+        
+        .container {
+            background: rgba(30, 33, 48, 0.8);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 480px;
+            width: 100%;
+            padding: 0;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2d1810 0%, #1a1d2e 100%);
+            padding: 40px 30px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .logo-box {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            background: rgba(139, 69, 19, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9em;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .tagline {
+            font-size: 0.95em;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        
+        .welcome-section {
+            background: rgba(15, 25, 45, 0.6);
+            padding: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .welcome-section h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .welcome-section p {
+            font-size: 0.95em;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.5;
+        }
+        
+        .form-container {
+            padding: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            font-size: 0.95em;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+        
+        .input-wrapper {
+            position: relative;
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2em;
+            z-index: 1;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 14px 16px 14px 48px;
+            font-size: 1em;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            transition: all 0.3s;
+            background: rgba(30, 40, 60, 0.5);
+            color: #ffffff;
+        }
+        
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #ff7b54;
+            background: rgba(30, 40, 60, 0.7);
+            box-shadow: 0 0 0 3px rgba(255, 123, 84, 0.1);
+        }
+        
+        .password-container {
+            position: relative;
+        }
+        
+        .toggle-password {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            font-size: 1.2em;
+            cursor: pointer;
+            padding: 5px;
+            color: rgba(255, 255, 255, 0.5);
+            z-index: 2;
+        }
+        
+        .toggle-password:hover {
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .role-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .role-option {
+            position: relative;
+        }
+        
+        .role-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .role-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 8px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            background: rgba(30, 40, 60, 0.3);
+            font-size: 0.85em;
+            min-height: 60px;
+        }
+        
+        .role-option input[type="radio"]:checked + .role-label {
+            border-color: #ff7b54;
+            background: rgba(255, 123, 84, 0.15);
+            color: #ff7b54;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            padding: 0;
+            cursor: pointer;
+            accent-color: #ff7b54;
+        }
+        
+        .checkbox-group label {
+            margin: 0;
+            font-size: 0.9em;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 400;
+        }
+        
+        .forgot-link {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+        
+        .forgot-link a {
+            color: #ff7b54;
+            text-decoration: none;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+        
+        .forgot-link a:hover {
+            text-decoration: underline;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            font-size: 1.05em;
+            font-weight: 700;
+            color: white;
+            background: linear-gradient(135deg, #ff7b54 0%, #ff6b3d 100%);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 123, 84, 0.4);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        .divider {
+            text-align: center;
+            margin: 25px 0;
+            position: relative;
+        }
+        
+        .divider::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .divider span {
+            background: rgba(30, 33, 48, 0.8);
+            padding: 0 15px;
+            position: relative;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9em;
+        }
+        
+        .social-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .social-btn {
+            width: 100%;
+            padding: 14px;
+            font-size: 1em;
+            font-weight: 600;
+            color: #ffffff;
+            background: rgba(30, 40, 60, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        
+        .social-btn:hover {
+            background: rgba(30, 40, 60, 0.8);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .social-btn .icon {
+            font-size: 1.3em;
+        }
+        
+        .login-link {
+            text-align: center;
+            font-size: 0.95em;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 25px;
+        }
+        
+        .login-link a {
+            color: #ff7b54;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+        
+        .helper-text {
+            font-size: 0.85em;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 6px;
+        }
+        
+        .terms {
+            font-size: 0.85em;
+            color: rgba(255, 255, 255, 0.5);
+            text-align: center;
+            margin-top: 15px;
+            line-height: 1.6;
+        }
+        
+        .terms a {
+            color: #ff7b54;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .terms a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                border-radius: 0;
+            }
+            
+            .form-container {
+                padding: 25px 20px;
+            }
+            
+            .welcome-section {
+                padding: 25px 20px;
+            }
+            
+            .role-selector {
+                grid-template-columns: 1fr;
+            }
+            
+            .role-label {
+                min-height: auto;
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-box">
+                <video autoplay loop muted playsinline style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
+                    <source src="assets/videos/rasphera.mp4" type="video/mp4">
+                    Rasphera Logo
+                </video>
+            </div>
+            <div class="tagline">Seamless play. Purposeful design.<br>Precise execution.</div>
+        </div>
+        
+        <div class="welcome-section">
+            <h1>Create Account</h1>
+            <p>Join us to begin your cognitive training journey</p>
+        </div>
+        
+        <div class="form-container">
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="userRole">Select Your Role</label>
+                    <div class="role-selector">
+                        <div class="role-option">
+                            <input type="radio" id="family" name="userRole" value="family" checked>
+                            <label for="family" class="role-label">Family Member</label>
+                        </div>
+                        <div class="role-option">
+                            <input type="radio" id="caregiver" name="userRole" value="caregiver">
+                            <label for="caregiver" class="role-label">Caregiver</label>
+                        </div>
+                        <div class="role-option">
+                            <input type="radio" id="researcher" name="userRole" value="researcher">
+                            <label for="researcher" class="role-label">Researcher</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">👤</span>
+                        <input type="text" id="fullName" placeholder="Enter your full name" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">📧</span>
+                        <input type="email" id="email" placeholder="your.email@example.com" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper password-container">
+                        <span class="input-icon">🔒</span>
+                        <input type="password" id="password" placeholder="Create a password" required>
+                        <button type="button" class="toggle-password" onclick="togglePassword('password')">👁️</button>
+                    </div>
+                    <div class="helper-text">At least 6 characters</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="input-wrapper password-container">
+                        <span class="input-icon">🔒</span>
+                        <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+                        <button type="button" class="toggle-password" onclick="togglePassword('confirmPassword')">👁️</button>
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-btn">Create Account</button>
+                
+                <div class="terms">
+                    By signing up, you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>
+                </div>
+            </form>
+            
+            <div class="divider">
+                <span>Or continue with</span>
+            </div>
+            
+            <div class="social-buttons">
+                <button class="social-btn">
+                    <span class="icon">🍎</span>
+                    Apple
+                </button>
+                <button class="social-btn">
+                    <span class="icon">🔵</span>
+                    Google
+                </button>
+            </div>
+            
+            <div class="login-link">
+                Already have an account? <a href="rasphera-signin.html">Sign In</a>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function togglePassword(fieldId) {
+            const passwordInput = document.getElementById(fieldId);
+            const toggleBtn = passwordInput.nextElementSibling;
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleBtn.textContent = '🙈';
+            } else {
+                passwordInput.type = 'password';
+                toggleBtn.textContent = '👁️';
+            }
+        }
+        
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert('Password must be at least 6 characters long!');
+                return;
+            }
+            
+            const formData = {
+                userRole: document.querySelector('input[name="userRole"]:checked').value,
+                fullName: document.getElementById('fullName').value,
+                email: document.getElementById('email').value
+            };
+            
+            console.log('Sign up data:', formData);
+            
+            alert('Welcome to Rasphera! 🎉\n\nYour account has been created successfully.');
+        });
+    </script>
+</body>
+</html>

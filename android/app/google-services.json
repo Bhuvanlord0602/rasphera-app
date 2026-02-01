@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "389163346742",
+    "project_id": "rasphera-f2f05",
+    "storage_bucket": "rasphera-f2f05.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:389163346742:android:d00ea9752fce9f92f1e197",
+        "android_client_info": {
+          "package_name": "com.example.santulan"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyARn0GEzPveD6PMtuBpZxOBgb4B-Q4s9O0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
